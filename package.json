@@ -1,0 +1,33 @@
+{
+  "name": "ecommerce-microservices",
+  "version": "1.0.0",
+  "description": "E-commerce Microservices Architecture with NestJS and MongoDB",
+  "scripts": {
+    "install:all": "npm run install:users && npm run install:address && npm run install:products && npm run install:cart && npm run install:orders",
+    "install:users": "cd services/users && npm install",
+    "install:address": "cd services/user-address && npm install",
+    "install:products": "cd services/products && npm install",
+    "install:cart": "cd services/cart && npm install",
+    "install:orders": "cd services/orders && npm install",
+    "start:all": "concurrently \"npm run start:users\" \"npm run start:address\" \"npm run start:products\" \"npm run start:cart\" \"npm run start:orders\"",
+    "start:users": "cd services/users && npm run start:dev",
+    "start:address": "cd services/user-address && npm run start:dev",
+    "start:products": "cd services/products && npm run start:dev",
+    "start:cart": "cd services/cart && npm run start:dev",
+    "start:orders": "cd services/orders && npm run start:dev",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "nestjs",
+    "microservices",
+    "mongodb",
+    "ecommerce"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

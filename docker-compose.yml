@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # Single MongoDB instance for all microservices
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb-ecommerce
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ecommerce
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - ecommerce-network
+
+volumes:
+  mongodb-data:
+
+networks:
+  ecommerce-network:
+    driver: bridge
+
